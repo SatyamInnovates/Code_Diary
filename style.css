@@ -31,3 +31,21 @@ h1 {
     resize: vertical;
 }
 
+
+select {
+    display: flex;
+    justify-content: left;
+    padding: 6px;
+    border-radius: 100px;
+    font-size: 15px;
+    cursor: grab;
+    gap: 10px;
+    margin: 20px;
+    margin-bottom: 40px;
+}
+
+
+label {
+    font-size: 30px;
+    color: black;
+}
