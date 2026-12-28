@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Code_Diary</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+    </style>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Code_Diary</h1>
+    <h3 id="sub-heading">Your Peronal Diary</h3>
+    <p id="today"></p>
     <br>
 
     <label for="day_rate">How was your day?</label>
@@ -22,7 +27,8 @@
     <div class="Note">
         <textarea id="note_area" placeholder="Write your day.(Just important things)"></textarea>
     </div>
-
+    <button id="save">Save</button>
     <script src="index.js"></script>
+
 </body>
 </html>
