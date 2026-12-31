@@ -1,11 +1,24 @@
-body{
+:root {
+  --bg: #0B0B0F;
+  --card: #17171F;
+  --text: #EDEDED;
+  --muted: #8A8A94;
+  --accent: greenyellow;
+}
+
+
+body {
+    background: var(--bg);
+    color: var(--text);
     display: flex;
-    padding: 40px;
-    justify-content: center;
     flex-direction: column;
     align-items: center;
-    background: rgb(209, 212, 201);
-    font-family: "lora",cursive;
+    text-align: center;
+}
+
+#list {
+    width: 100%;
+    max-width: 900px;
 }
 
 
@@ -31,35 +44,98 @@ h1 {
     font-size: 20px;
     width: 100%;
     min-height: 400px;
-    box-sizing:content-box;
+    box-sizing:border-box;
     padding: 20px;
     line-height:normal;
     resize: vertical;
     font-family: inherit;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid #424250;
+    border-radius: 10px;
 }
 
 
 select {
-    display: flex;
-    justify-content: left;
     padding: 6px;
     border-radius: 100px;
     font-size: 15px;
-    cursor: grab;
-    gap: 10px;
+    cursor:pointer;
     margin: 20px;
     margin-bottom: 40px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid #2A2A35;
+
+}
+
+textarea:focus{
+    outline: 2px solid var(--accent);
+}
+
+
+
+#save{
+    display: block;
+    text-align: center;
+    padding: 13px;
+    margin-top: 25px;
+    background: greenyellow;
+    border-radius: 8px;
+    color: #170239;
+    text-decoration: none;
+    font-size: 13px;
 }
 
 
 label {
     font-size: 30px;
-    color: black;
+    color: var(--text);
 }
 
 
 
 #today {
-    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px solid greenyellow;
+    border-radius: 12px;
 }
+
+
+.entry {
+    width: 100%;
+    max-width: 900px;
+    margin: 10px auto;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 2px 2px var(--accent);
+    border-color: var(--accent);
+    background: var(--card);   
+}
+
+
+
+summary {
+    cursor: pointer;
+}
+
+
+.note_div {
+    background: var(--muted);
+    color: var(--text);
+    
+    border-left: 5px;
+    padding: 10px;
+    box-shadow: #8A8A94;
+    text-align: left;
+    white-space: pre-wrap;
+    line-height: 20px;
+}
+
+
 

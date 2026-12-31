@@ -15,10 +15,20 @@ function showEntries(){
     
     for(const entry of entries){
 
-        let l = document.createElement("p");
+    
+        const card = document.createElement("details")
+        const summary = document.createElement("summary")
+        const note_div = document.createElement("div")
+        note_div.className = "note_div"
 
-        l.textContent = `${entry.date} and ${entry.note} and ${entry.mood}`
-        list.append(l)
+        summary.textContent = `${entry.date} //// ${entry.mood}`
+        card.append(summary)
+        note_div.textContent = entry.note
+        card.append(note_div)
+
+        list.prepend(card)
+        card.className = "entry"
+        
     } 
 
 }
