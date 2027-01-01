@@ -1,5 +1,5 @@
 :root {
-  --bg: #0B0B0F;
+    --bg: radial-gradient(circle at top left, #205229, #0B0B0F 60%);
   --card: #17171F;
   --text: #EDEDED;
   --muted: #8A8A94;
@@ -8,6 +8,8 @@
 
 body {
     background: var(--bg);
+    background-attachment: fixed;
+    min-height: 100vh;
     color: var(--text);
     display: flex;
     flex-direction: column;
@@ -74,7 +76,7 @@ textarea:focus{
 
 
 
-#save{
+#save , #close_note{
     display: block;
     text-align: center;
     padding: 13px;
@@ -107,16 +109,23 @@ label {
 
 
 .entry {
+    display: block;
     width: 100%;
     max-width: 900px;
     margin: 10px auto;
     box-sizing: border-box;
+    background: var(--card);
+    color: var(--text);
     padding: 10px;
     border-radius: 2px 2px var(--accent);
     border-color: var(--accent);
     background: var(--card);   
 }
 
+.entry:hover {
+    border-color: greenyellow;
+    background: #202029;
+}
 
 
 summary {
@@ -182,4 +191,55 @@ summary {
     border: 1px solid var(--card);
     box-shadow: 0 0 12px #47df7e60;
     color: #4adeaf;
+}
+
+
+#note_panel {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--muted);
+    border-radius: 12px;
+    width: 80%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#note_panel::backdrop {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+}
+
+
+.empty_entry {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px dashed #424250;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 30px;
+    font-size: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.today {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+}
+
+.selected {
+    outline: 2px solid #facc15;
+    outline-offset: 2px;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

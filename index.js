@@ -3,6 +3,13 @@ const save_btn = document.getElementById("save")
 const note_area = document.getElementById("note_area")
 const rate_select = document.getElementById("day_rate")
 const calender = document.getElementById("calender")
+const panel = document.getElementById("note_panel")
+const saved_date = document.getElementById("saved_date")
+const saved_data = document.getElementById("saved_data")
+const saved_mood = document.getElementById("saved_mood")
+const saved_note = document.getElementById("saved_note")
+const close_note = document.getElementById("close_note")
+
 
 
 const date = new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})
@@ -27,7 +34,11 @@ function showEntries(selected_day = null){
     list.textContent = ""
 
     if (entries.length === 0){
-        list.textContent = "No entries Found"
+        const empty = document.createElement("div")
+        empty.className = "empty_entry"
+
+        empty.textContent = "Go on! Write your day and save it"
+        list.append(empty)
         return
     }
 
@@ -54,18 +65,19 @@ function showEntries(selected_day = null){
         h.textContent = key
         month_div.append(h)
         for(const note of notes){
-            const card = document.createElement("details")
-            const summary = document.createElement("summary")
-            const note_div = document.createElement("div")
-            note_div.className = "note_div"
-
-            summary.textContent = `${note.date} //// ${note.mood}`
-            card.append(summary)
-            note_div.textContent = note.note
-            card.append(note_div)
-
-            month_div.append(card)
+            const card = document.createElement("button")
+            card.type = "button"
             card.className = "entry"
+            card.textContent = `${note.date} . ${note.mood || "Ig it was good? XD"}`
+            
+            card.addEventListener("click",() => {
+                saved_date.textContent = note.date
+                saved_mood.textContent = `Mood: ${note.mood || "Not recorded"}`
+                saved_note.value = note.note
+
+                panel.showModal()
+            })
+            month_div.appendChild(card)
         }
         list.append(month_div)
 
@@ -74,6 +86,9 @@ function showEntries(selected_day = null){
 
 showEntries()
 
+close_note.addEventListener("click",() => {
+    panel.close()
+})
 
 save_btn.addEventListener("click",() => {
     let text = note_area.value.trim();
@@ -105,7 +120,7 @@ month_heading.className = "calender"
 
 month_heading.textContent = month
 
-const weekdays = ["Sun","Mon","Tue","Wed","Thu","Fri","Sun"]
+const weekdays = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
 
 const firstday = new Date(today.getFullYear(),today.getMonth(),1).getDay()
 const totaldays = new Date(today.getFullYear(),today.getMonth() + 1,0).getDate()
@@ -135,11 +150,14 @@ for(let i=0;i < firstday;i++){
 }
 const entries =  JSON.parse(localStorage.getItem("entries")) || []
 
-for(let i=1;i < totaldays;i++){
+for(let i=1;i <= totaldays;i++){
     const box = document.createElement("div")
     box.className = "box"
     box.id = `day-${i}`
     box.textContent = i
+    if (i === today.getDate()){
+        box.classList.add("today")
+    }
 
     const hasEntry = entries.some(entry => {
         const d = new Date(entry.time)
@@ -152,6 +170,13 @@ for(let i=1;i < totaldays;i++){
     }
 
     box.addEventListener("click" , () => {
+        const previous = calender.querySelector(".selected")
+
+        if(previous){
+            previous.classList.remove(".selected")
+        }
+
+        box.classList.add("selected")
         showEntries(i)
     })
     calender.append(box)
