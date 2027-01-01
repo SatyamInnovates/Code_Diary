@@ -23,7 +23,7 @@ There are two ways of running it:
 - Locally
 
 
-To use it directly via Website : Visit : 
+To use it directly via Website : Visit : "https://satyaminnovates.github.io/Code_Diary/"
 
 
 # To Run it locally:
