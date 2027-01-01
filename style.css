@@ -139,3 +139,28 @@ summary {
 
 
 
+#calender {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 30px;
+}
+
+.box {
+    aspect-ratio: 1;
+    border: 1px solid #424250;
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.box:hover {
+    background: var(--accent);
+    color: black;
+}
+

@@ -2,16 +2,34 @@ const today_date = document.getElementById("today")
 const save_btn = document.getElementById("save")
 const note_area = document.getElementById("note_area")
 const rate_select = document.getElementById("day_rate")
-const list = document.getElementById("list")
+const calender = document.getElementById("calender")
+
 
 const date = new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})
 today_date.textContent = date;
 
 
-function showEntries(){
-    const entries = JSON.parse(localStorage.getItem("entries")) || [];
+function showEntries(selected_day = null){
+    let entries = JSON.parse(localStorage.getItem("entries")) || [];
+
+    if(selected_day !== null){
+        const today = new Date()
+
+        entries = entries.filter(entry => {
+            const d = new Date(entry.time)
+
+            return d.getDate() == selected_day && d.getMonth() == today.getMonth() && d.getFullYear() == today.getFullYear()
+        })
+    }
 
     list.textContent = ""
+
+    if (entries.length === 0){
+        list.textContent = "No entries Found"
+        return
+    }
+
+
     let month = {};
     for(const entry of entries){
 
@@ -50,7 +68,6 @@ function showEntries(){
         list.append(month_div)
 
     }
-
 }
 
 showEntries()
@@ -76,5 +93,22 @@ save_btn.addEventListener("click",() => {
 
     showEntries()
 })
+
+
+for(let i=1;i <= 31;i++){
+    const box = document.createElement("div")
+    box.className = "box"
+    box.textContent = i
+    
+    
+    box.addEventListener("click",() => {
+        showEntries(i)
+    })
+    
+    calender.append(box)
+
+    
+}
+
 
 
