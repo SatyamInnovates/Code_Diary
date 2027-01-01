@@ -3,7 +3,6 @@
   --card: #17171F;
   --text: #EDEDED;
   --muted: #8A8A94;
-  --accent: greenyellow;
 }
 
 
@@ -51,7 +50,7 @@ h1 {
     font-family: inherit;
     background: var(--card);
     color: var(--text);
-    border: 1px solid #424250;
+    border: 1px solid var(--muted);
     border-radius: 10px;
 }
 
@@ -65,7 +64,7 @@ select {
     margin-bottom: 40px;
     background: var(--card);
     color: var(--text);
-    border: 1px solid #2A2A35;
+    border: 1px solid var(--card);
 
 }
 
@@ -148,6 +147,12 @@ summary {
     margin-top: 30px;
 }
 
+.calender {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+
 .box {
     aspect-ratio: 1;
     border: 1px solid #424250;
@@ -164,3 +169,17 @@ summary {
     color: black;
 }
 
+
+
+.week_day{
+    color: rgb(134, 218, 9);
+    border: 1px solid var(--card);
+    margin: 10px;
+}
+
+.glow{
+    background: rgb(2, 4, 0);
+    border: 1px solid var(--card);
+    box-shadow: 0 0 12px #47df7e60;
+    color: #4adeaf;
+}

@@ -15,6 +15,8 @@ function showEntries(selected_day = null){
     if(selected_day !== null){
         const today = new Date()
 
+        const month = today.toLocaleDateString("en-IN",{month:"long",year:"numeric"})
+
         entries = entries.filter(entry => {
             const d = new Date(entry.time)
 
@@ -88,26 +90,71 @@ save_btn.addEventListener("click",() => {
 
 
     localStorage.setItem("entries",JSON.stringify(entries))
-
+    document.getElementById(`day-${today.getDate()}`).classList.add("glow")
     note_area.value = "";
 
     showEntries()
+
 })
 
+const today = new Date()
+const month = today.toLocaleDateString("en-IN",{month:"long",year:"numeric"})
 
-for(let i=1;i <= 31;i++){
+const month_heading = document.createElement("h2")
+month_heading.className = "calender"
+
+month_heading.textContent = month
+
+const weekdays = ["Sun","Mon","Tue","Wed","Thu","Fri","Sun"]
+
+const firstday = new Date(today.getFullYear(),today.getMonth(),1).getDay()
+const totaldays = new Date(today.getFullYear(),today.getMonth() + 1,0).getDate()
+calender.append(month_heading)
+
+
+
+for (const day of weekdays){
+    const week_day = document.createElement("div")
+    week_day.className = "week_day"
+    week_day.textContent = day
+    calender.append(week_day)
+
+}
+
+
+
+
+for(let i=0;i < firstday;i++){
+
     const box = document.createElement("div")
     box.className = "box"
-    box.textContent = i
-    
-    
-    box.addEventListener("click",() => {
-        showEntries(i)
-    })
-    
+
     calender.append(box)
 
     
+}
+const entries =  JSON.parse(localStorage.getItem("entries")) || []
+
+for(let i=1;i < totaldays;i++){
+    const box = document.createElement("div")
+    box.className = "box"
+    box.id = `day-${i}`
+    box.textContent = i
+
+    const hasEntry = entries.some(entry => {
+        const d = new Date(entry.time)
+
+        return d.getDate() == i && d.getMonth() == today.getMonth() && d.getFullYear() == today.getFullYear()
+    })
+
+    if(hasEntry){
+        box.classList.add("glow")
+    }
+
+    box.addEventListener("click" , () => {
+        showEntries(i)
+    })
+    calender.append(box)
 }
 
 
