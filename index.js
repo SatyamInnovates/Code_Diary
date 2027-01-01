@@ -12,24 +12,44 @@ function showEntries(){
     const entries = JSON.parse(localStorage.getItem("entries")) || [];
 
     list.textContent = ""
-    
+    let month = {};
     for(const entry of entries){
 
-    
-        const card = document.createElement("details")
-        const summary = document.createElement("summary")
-        const note_div = document.createElement("div")
-        note_div.className = "note_div"
+        let m = new Date(entry.time);
+        const key = m.toLocaleDateString("en-IN",{month:"long",year:"numeric"})
 
-        summary.textContent = `${entry.date} //// ${entry.mood}`
-        card.append(summary)
-        note_div.textContent = entry.note
-        card.append(note_div)
+        if(!month[key]){
+            month[key] = []
+        }
 
-        list.prepend(card)
-        card.className = "entry"
-        
+        month[key].push(entry)
+
     } 
+
+    for (const [key,notes] of Object.entries(month)){
+        const month_div = document.createElement("div")
+        month_div.className = "month_box"
+
+        const h = document.createElement("h2")
+        h.textContent = key
+        month_div.append(h)
+        for(const note of notes){
+            const card = document.createElement("details")
+            const summary = document.createElement("summary")
+            const note_div = document.createElement("div")
+            note_div.className = "note_div"
+
+            summary.textContent = `${note.date} //// ${note.mood}`
+            card.append(summary)
+            note_div.textContent = note.note
+            card.append(note_div)
+
+            month_div.append(card)
+            card.className = "entry"
+        }
+        list.append(month_div)
+
+    }
 
 }
 
@@ -41,8 +61,9 @@ save_btn.addEventListener("click",() => {
     let mood = rate_select.value;
 
     const entries = JSON.parse(localStorage.getItem("entries")) || [];
+    const timestamp = Date.now();
 
-    const data = {date:date,note:text,mood:mood}
+    const data = {date:date,note:text,mood:mood,time:timestamp}
     if(!text){
         return
     }
